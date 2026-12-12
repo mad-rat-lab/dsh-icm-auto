@@ -13,11 +13,11 @@
   "author": "zackhng",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zackhng/dsh-icm-auto.git"
+    "url": "git+https://github.com/mad-rat-lab/dsh-icm-auto.git"
   },
-  "homepage": "https://github.com/zackhng/dsh-icm-auto#readme",
+  "homepage": "https://github.com/mad-rat-lab/dsh-icm-auto#readme",
   "bugs": {
-    "url": "https://github.com/zackhng/dsh-icm-auto/issues"
+    "url": "https://github.com/mad-rat-lab/dsh-icm-auto/issues"
   },
   "keywords": [
     "dsh-plugin",

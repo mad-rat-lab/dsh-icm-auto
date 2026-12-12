@@ -56,7 +56,7 @@ Search, filter by kind or area, edit any field, or delete a note (with undo). A 
 2. Add the plugin to your profile (`web`, `desktop`, ...) and restart dsh:
 
    ```sh
-   dsh plugin --profile web add github:zackhng/dsh-icm-auto
+   dsh plugin --profile web add github:mad-rat-lab/dsh-icm-auto
    ```
 
 ## Configuration
