@@ -1,0 +1,14 @@
+# Automatic ICM memory. Every key is optional; these are the defaults.
+- insert:
+    - id: icm-auto
+      name: dsh-icm-auto
+      config:
+        savePrompts: 5      # save after this many prompts...
+        saveSteps: 15       # ...or this many model steps, whichever comes first
+        recallLimit: 4      # most notes added to one prompt
+        recallChars: 2400   # and their total size (about 600 tokens)
+        lessonLimit: 5      # lessons from earlier mistakes, added to the first prompt of a chat
+        scope: workspace    # one database per workspace (per chat in the default workspace); or: shared
+        sharedPreferences: true # preferences are kept apart and used in every workspace; false = not shared
+        sharedLessons: true # general lessons and practices (coding, architecture, video, ...) are used in every workspace
+        cleanupDays: 14     # delete databases not used for this long; 0 = never
