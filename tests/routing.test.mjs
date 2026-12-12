@@ -68,6 +68,17 @@ test('notes go to their own workspace, preferences to the shared store, the chat
   await on['agent/pre-step']({ agent: next, messages: [], signal: new AbortController().signal }, async () => ({ kind: 'enter', messages: [] }));
   assert.match(log(), /repeated-mistake/);
   const st = createStores(join(home, 'icm-auto', 'stores'));
+  // A note the user deleted is not saved again, although the old conversation still contains it.
+  const { createIcm } = await import('../lib/icm.js');
+  const icm = createIcm(), appId = scopeOf({ sessionId: 's1', cwd: join(home, 'app'), workspaces }).id, db = st.db(appId);
+  const adr = (await icm.all(db)).find(m => m.summary.startsWith('ADR'));
+  await icm.forget(db, adr.id); st.reject(appId, adr.summary);
+  const saves = () => log().split('"event":"save"').length, before = saves();
+  result('RangeError: Invalid time value\n[exit code: 1]'); result('ok');
+  on['agent/status']({ agent: a, status: 'idle' });
+  for (let i = 0; i < 100 && saves() === before; i++) await new Promise(r => setTimeout(r, 50));
+  assert.match(log(), /deleted or corrected by the user/);
+  assert.equal((await icm.all(db)).some(m => m.summary.startsWith('ADR')), false);
   assert.equal(st.exists('preferences'), true);
   assert.equal(st.exists(scopeOf({ sessionId: 's3', cwd: join(home, 'other'), workspaces }).id), false);
 });

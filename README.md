@@ -4,7 +4,7 @@ Automatic long-term memory for [DeepSeek Harness](https://github.com/deepseek-ai
 
 With ICM as an MCP server, the model has to *decide* to use its memory. This plugin uses dsh hooks instead, so lookups and saves happen every time.
 
-> **Status: early version (0.1.0).** The unit tests pass, including one with the real ICM and a scripted model. It has not yet been tested in long real chats, so check the log (below) at first.
+> **Status: early version (0.2.0).** The unit tests pass, including one with the real ICM and a scripted model. The Memory page was tested in dsh 0.2.2 in a browser. Saving has not yet been tested in long real chats, so check the log (below) at first.
 
 ## What it does
 
@@ -42,6 +42,13 @@ When a failure matches a fix or lesson that was already saved, `repeated-mistake
 **Cleans up.** A database not used for 14 days is deleted, with ICM's backups of it. Sending a prompt in a workspace that has notes counts as use.
 
 Sending a message while a save is running cancels the save; it is tried again at the next pause.
+
+## See and correct what was learned
+
+- **Memory** in the left sidebar opens a page with every memory: shared ones, each workspace, and each chat of the default workspace.
+- The notebook icon at the top of a chat opens the same notes beside it, limited to what that chat can use. *Used in this chat* marks the notes the model was given.
+
+Search, filter by kind or area, edit any field, or delete a note (with undo). A note you delete or correct is not saved again in its old form. A chat that was already given the old version still has it in its conversation.
 
 ## Install
 
